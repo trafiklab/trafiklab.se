@@ -88,8 +88,7 @@ read [here](/docs/using-trafiklab/getting-api-keys) on how to get one.
   route are executed with a taxi instead of a bus.
 - Calendar.txt is only used to define validity periods, not to define service dates. Actual service dates are
   described in calendar_dates.txt.
-- When both `route_short_name` and `route_long_name` have a value, `route_long_name` should be considered the correct
-  line name. In this case, `route_short_name` should only be used for systems that cannot show the long name.
+- To obtain train numbers, use `trip_short_name`, with a fallback on `route_short_name` if `trip_short_name` is not set.
 - There might be differences between GTFS Sverige 2 and GTFS Regional Static, for example in the validity period for
   routes which might be longer in GTFS Sverige 2. This is due to the higher detail of the GTFS Regional Static dataset.
 - GTFS Regional contains transfers between stop points within the same stop, as well as transfers between different
