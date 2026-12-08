@@ -1,5 +1,5 @@
 ---
 title: "Örebro länstrafik"
-link: ""
+link: "https://www.lanstrafiken.se/"
 image: "/media/2021/12/orebro-lanstrafik.png"
 ---

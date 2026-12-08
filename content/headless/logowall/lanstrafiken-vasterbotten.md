@@ -1,5 +1,5 @@
 ---
 title: "Länstrafiken Västerbotten"
 link: "https://www.tabussen.nu/"
-image: "/media/2021/12/vasterbotten-lanstrafik.webp"
+image: "/media/2026/12/vasterbotten-lanstrafik.jpg"
 ---
