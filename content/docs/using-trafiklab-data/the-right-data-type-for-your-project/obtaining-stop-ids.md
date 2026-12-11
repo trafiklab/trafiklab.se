@@ -2,10 +2,10 @@
 title: Obtaining stop ids
 ---
 
-### ResRobot and GTFS Sverige 2
+### Trafiklab Realtime APIs, ResRobot and GTFS Sverige 2
 
-{{% info %}} ResRobot and GTFS Sverige 2 use the same ids for stops. You can combine them however you want.
-{{% /info %}}
+{{% info %}} The Trafiklab Realtime APIs, ResRobot, GTFS Sverige 2 and the areas.txt file in GTFS Sweden 3 use the same
+ids for stops. You can combine them however you want. {{% /info %}}
 
 When you want to specify a station by its id, you will need at least one of the following:
 
@@ -14,7 +14,7 @@ When you want to specify a station by its id, you will need at least one of the 
 * A list of all stations, so the user can pick an existing station, for example using autocompletion.
 
 You can
-use the [Resrobot Stop lookup API ](/api/our-apis/resrobot-v21/stop-lookup.md)
+use the [Trafiklab Stop Lookup API](/api/our-apis/trafiklab-realtime-apis/stop-lookup.md)
 to find stops which match a given search query.
 
 If you want a list of all stops, you can use the stops.txt file

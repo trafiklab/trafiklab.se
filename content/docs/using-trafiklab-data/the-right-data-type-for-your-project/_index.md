@@ -29,7 +29,8 @@ want to get started with a digital assistant.
 
 Thanks to Raspberry Pi's, and technology in general becoming cheaper and thus more accessible, smart mirrors have become
 more popular. Many use them to display departures from nearby stops, so you know when you need to run when leaving the
-door. For this case, you can either use APIs or GTFS data.
+door. For this case, you can either use the [Trafiklab Realtime APIs](/api/our-apis/trafiklab-realtime-apis/_index.md)
+or GTFS data.
 
 The risk with APIs is the fact that you'll be making requests, evenif noone is looking in the mirror. Therefore, you
 should adjust the update frequency based on how likely it is you will be looking at the departures table at a given
@@ -40,8 +41,6 @@ user-interface by counting down on the remaining time every minute.
 {{% info %}}
 **Did you know** there are multiple existing modules to use Trafiklab APIs with the most commonly used magic mirror
 software?
-
-[MMM-ResRobot](https://github.com/Alvinger/MMM-ResRobot) will show you departures using ResRobot departures API.
 
 [MMM-SL](https://github.com/teppos/MMM-SL)
 and [MMM-SL-PublicTransport](https://github.com/boghammar/MMM-SL-PublicTransport) will show you departures using SLs

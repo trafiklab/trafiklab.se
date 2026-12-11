@@ -187,11 +187,12 @@ information.
 
 |  | Sweden                                                                      | Stockholm |
 | :--- |:----------------------------------------------------------------------------| :--- |
-| Station lookup | [ResRobot Reseplanerare](/api/our-apis/resrobot-v21/stop-lookup)      | [SL Platsuppslag](/api/other-apis/sl/stop-lookup) |
-| Departure boards | [ResRobot Stolptidstabeller 2](/api/our-apis/resrobot-v21/timetables) | [SL Realtidsinformation 4](/api/other-apis/sl/transport) |
+| Station lookup | [Trafiklab Stop Lookup](/api/our-apis/trafiklab-realtime-apis/stop-lookup) | [SL Platsuppslag](/api/other-apis/sl/stop-lookup) |
+| Departure boards | [Trafiklab Timetables](/api/our-apis/trafiklab-realtime-apis/timetables) | [SL Realtidsinformation 4](/api/other-apis/sl/transport) |
 | Routeplanning | [ResRobot Reseplanerare](/api/our-apis/resrobot-v21/route-planner)    | [SL Reseplanerare 3.1](/api/other-apis/sl/route-planner-31) |
 
-\* ResRobot also works in Stockholm, but the SL APIs might offer better accuracy and realtime data.  
+\* The Trafiklab Realtime APIs and ResRobot also cover Stockholm, including SL's realtime data in the Trafiklab
+Realtime APIs.  
 \*\* API versions are the latest at time of writing. Future versions will be just as suited for this.
 
 To use these APIs, you can either use [our SDKs](../../our-sdks-and-libraries/), or write your own client. You can also

@@ -21,10 +21,11 @@ SL's APIs is a collection of 3 APIs which provide information about planned and 
 | Mobile applications                             | Building your own route-planner algorithm        |
 | Websites                                        |                                                  |
 
-{{% info %}} SL's APIs only offer data for SL's traffic. [ResRobot](/api/our-apis/resrobot-v21/) offers the same data for
-entire Sweden. {{% /info %}}
+{{% info %}} SL's APIs only offer data for SL's traffic. The [Trafiklab Realtime APIs](/api/our-apis/trafiklab-realtime-apis/)
+offer departures and arrivals, and [ResRobot](/api/our-apis/resrobot-v21/) offers route planning, for entire Sweden.
+{{% /info %}}
 
 {{% info %}} If you want to do analytics, or if your service will have more than a million active users, we
 recommend using GTFS data directly, or hosting your own API based on GTFS data. {{% /info %}}
 
-{{% page-ref "/api/our-apis/resrobot-v21/" "/api/gtfs-datasets/gtfs-regional/" %}}
+{{% page-ref "/api/our-apis/trafiklab-realtime-apis/" "/api/our-apis/resrobot-v21/" "/api/gtfs-datasets/gtfs-regional/" %}}
