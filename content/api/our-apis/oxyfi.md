@@ -28,7 +28,7 @@ the $GPRMC sentence tagged with vehicleId and train number (tågnummer), both pu
 VehicleId is a unique number assigned to every train-set or carriage in Sweden, this number is typically written on the
 vehicle and is never changed. The train number on the other hand identifies a specific route, the train number is
 typically found on tickets, billboards and timetables. A train can serve 0 or more train identities at any one time, see
-further information under ![](https://docs.google.com/drawings/d/syxOJ1JeO4zisbX6X1rSkSw/image?w=708&h=417&rev=397&ac=1)
+further information under ![Oxyfi Trainpos architecture](/media/2026/12/oxyfi-trainpos-architecture.png)
 
 The Trainpos API will redistribute the real-time positions to all Trainpos subscribers. A Trainpos API subscriber is
 typically some form of server that in turn is responsible to distribute positions to all of its clients. In other words,
@@ -59,28 +59,28 @@ $GPRMC,142937,A,5948.7028,N,01307.9771,E,49.53,349.7,101212,1.8,E*
 
 ### Table 1 message Specification
 
-|No|Field example|Explanation|
-|--- |--- |--- |
-|1|RMC|Recommended Minimum sentence C|
-|2|142937|Fix taken at 14:29:37 UTC|
-|3|A|Status A=active or V=Void|
-|4|5948.7028|Latitude 59 deg 48.7028'|
-|5|N|Latitude hemisphere N for northern and S for southern|
-|6|01307.9771|Longitude 13 deg 07.9771'|
-|7|E|Longitude direction, E for east of the meridian 0° and W for west|
-|8|49.53|Speed over ground in knots|
-|9|349.7|Track angle in degrees True|
-|10|101212|Date – 10th of December 2012|
-|11|1.8|Magnetic Variation|
-|12|E|Magnetic deviation direction, E for east of the meridian 0° and W for west|
-|13|*3A|The checksum data, always begins with *|
-|14|n/a|Not used|
-|15|1421.trains.se|Identifies the vehicle, 1421 in this case (Värmlandstrafik)|
-|16|n/a|Not used|
-|17|8955.public.trains.se@2012-12-10;
-8957.public.trains.se@2012-12-10|Train numbers concatenated with semicolon if more than one is present. See more details about how this string is built
-up in section "A Note on Train Numbers".|
-|18|oxyfi|Data origin|
+| No                                       | Field example                                                                                                          | Explanation                                                                |
+|------------------------------------------|------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------|
+| 1                                        | RMC                                                                                                                    | Recommended Minimum sentence C                                             |
+| 2                                        | 142937                                                                                                                 | Fix taken at 14:29:37 UTC                                                  |
+| 3                                        | A                                                                                                                      | Status A=active or V=Void                                                  |
+| 4                                        | 5948.7028                                                                                                              | Latitude 59 deg 48.7028'                                                   |
+| 5                                        | N                                                                                                                      | Latitude hemisphere N for northern and S for southern                      |
+| 6                                        | 01307.9771                                                                                                             | Longitude 13 deg 07.9771'                                                  |
+| 7                                        | E                                                                                                                      | Longitude direction, E for east of the meridian 0° and W for west          |
+| 8                                        | 49.53                                                                                                                  | Speed over ground in knots                                                 |
+| 9                                        | 349.7                                                                                                                  | Track angle in degrees True                                                |
+| 10                                       | 101212                                                                                                                 | Date – 10th of December 2012                                               |
+| 11                                       | 1.8                                                                                                                    | Magnetic Variation                                                         |
+| 12                                       | E                                                                                                                      | Magnetic deviation direction, E for east of the meridian 0° and W for west |
+| 13                                       | *3A                                                                                                                    | The checksum data, always begins with *                                    |
+| 14                                       | n/a                                                                                                                    | Not used                                                                   |
+| 15                                       | 1421.trains.se                                                                                                         | Identifies the vehicle, 1421 in this case (Värmlandstrafik)                |
+| 16                                       | n/a                                                                                                                    | Not used                                                                   |
+| 17                                       | 8955.public.trains.se@2012-12-10;                                                                                      |                                                                            |
+| 8957.public.trains.se@2012-12-10         | Train numbers concatenated with semicolon if more than one is present. See more details about how this string is built |                                                                            |
+| up in section "A Note on Train Numbers". |                                                                                                                        |                                                                            |
+| 18                                       | oxyfi                                                                                                                  | Data origin                                                                |
 
 ### A Note on Train Numbers
 
