@@ -73,9 +73,9 @@ read [here](/docs/using-trafiklab/getting-api-keys) on how to get one.
 
 | Level  | Maximum calls per minute | Maximum calls per month |
 |:-------|:------------------------:|:-----------------------:|
-| Bronze |            10            |           50            |
-| Silver |            10            |           250           |
-| Gold   |            20            |          2500           |
+| Bronze |            10            |           65            |
+| Silver |            10            |           900           |
+| Gold   |            20            |          5 000          |
 
 </div>
 {{% page-ref "/api/gtfs-datasets/gtfs-regional/static-specification" "/api/gtfs-datasets/overview"  %}}
@@ -129,11 +129,13 @@ Replace `{apikey}` with your own API key. If you don´t have a key yet, read [he
 
 #### API key levels
 
-| Level  | Maximum calls per minute | Maximum calls per month |
-|:-------|:------------------------:|:-----------------------:|
-| Bronze |            50            |         30 000          |
-| Silver |           250            |        2 000 000        |
-| Gold   |           500            |       22 500 000        |
+| Level    | Maximum calls per minute | Maximum calls per month |
+|:---------|:------------------------:|:-----------------------:|
+| Bronze   |            50            |         30 000          |
+| Bronze + |            50            |        1 000 000        |
+| Silver   |           250            |        5 000 000        |
+| Gold     |           500            |       22 500 000        |
+| Platinum |           500            |       45 000 000        |
 
 </div>
 

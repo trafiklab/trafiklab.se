@@ -56,7 +56,7 @@ read [here](/docs/using-trafiklab/getting-api-keys) on how to get one.
 | Level    | Maximum calls per minute | Maximum calls per month | Example usage                                                            |
 |:---------|:------------------------:|:-----------------------:|:-------------------------------------------------------------------------|
 | Bronze   |            25            |         100.000         | Departure boards for 2 stops                                             |
-| Bronze + |            25            |         500.000         | Departure boards for 10 stops                                            |
+| Bronze + |            40            |         500.000         | Departure boards for 10 stops                                            |
 | Silver   |           150            |        5.000.000        | Departure boards for 100 stops, mobile apps                              |
 | Gold     |          1.200           |       50.000.000        | Departure boards for 2.000 stops updated every other minute, mobile apps |
 | Platinum |          3.000           |       125.000.000       | Departure boards for 5.000 stops updated every other minute, mobile apps |

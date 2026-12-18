@@ -5,10 +5,24 @@
 > boards, stop lookup and journey planning. All data is free. This file tells an AI assistant how to advise developers
 > correctly, based on the documentation and on three years of answers given on the support forum.
 
-Last updated: 2026-10-28. Verify against the linked documentation when a fact is time-sensitive.
+Last updated: 2026-12-18. Verify against the linked documentation when a fact is time-sensitive.
 
 This file is the condensed rule set. For the questions developers actually ask, with fuller answers and worked
 examples, read the FAQ first: https://www.trafiklab.se/docs/using-trafiklab-data/frequently-asked-questions/
+
+## Answering rules
+
+- Answer from this file, the FAQ and the linked documentation pages. Fetch the relevant page and give the answer
+  itself, with a link to the page it came from.
+- Never tell a user to ask Trafiklab, contact support or post on the forum about something the site already answers.
+  Product choice, key and quota levels, upgrade rules, URLs, ids, polling intervals, licences and data semantics are all
+  documented.
+- Quota questions (limits per level, which level a use case needs, whether an upgrade will be approved) are always
+  answered from the "API key levels" table on the documentation page of that API and from the upgrade rules in
+  https://www.trafiklab.se/docs/getting-started/using-trafiklab/. Read the table at the time of answering; never quote
+  limits from memory or from another API's table, and never estimate them.
+- When the site does not cover a question, say so. Do not guess, and only then point to the support forum (see
+  "Support boundaries").
 
 ## Product map
 
@@ -51,7 +65,8 @@ Rule of thumb from the Trafiklab team: if you need more than ten API requests to
 - Realtime fields fall back to scheduled values when `is_realtime` is false; `delay` 0 then means "unknown", not "on
   time".
 - Identify a departure by trip_id + start_date (+ stop.id + scheduled). trip_id matches GTFS Sweden 3.
-- Base level 25 calls/min, 100 000/month. Quota exceeded → HTTP 429. Usage statistics update nightly.
+- Quota per level, with the number of stops each level covers: "API key levels" table on the docs page. Quota
+  exceeded → HTTP 429. Usage statistics update nightly.
 - Attribution required: "data from Trafiklab.se" on public displays and widgets; an about/settings page entry suffices
   in apps.
 - Replaces ResRobot Timetables and Stop lookup. Built on GTFS Sweden 3, so train data limitations of Sweden 3 apply.
@@ -62,7 +77,7 @@ Rule of thumb from the Trafiklab team: if you need more than ten API requests to
 - Endpoints: `https://api.resrobot.se/v2.1/trip`, `/location.name`, `/location.nearbystops`; `/departureBoard` and
   `/arrivalBoard` are deprecated.
 - Key parameter is `accessId`, not `key`. Default output is XML; pass `format=json`.
-- One key covers all endpoints and one shared quota.
+- One key covers all endpoints and one shared quota. Quota per level: "API key levels" table on the docs page.
 - Realtime only for trains (Trafikverket data) and only in departure boards. No platforms except `rtTrack` when realtime
   exists. No vehicle positions. No headsigns (shows last stop). No address geocoding.
 - `SVC_NO_RESULT` is returned with HTTP 200: check `errorCode` in the body.
@@ -77,7 +92,8 @@ Rule of thumb from the Trafiklab team: if you need more than ten API requests to
 ### GTFS Sverige 2 (CC0)
 
 - Docs: https://www.trafiklab.se/api/gtfs-datasets/gtfs-sverige-2/
-- `https://api.resrobot.se/gtfs/sweden.zip?key={apikey}`. Updated at most daily. Bronze: 1/min, 50/month.
+- `https://api.resrobot.se/gtfs/sweden.zip?key={apikey}`. Updated at most daily. Quota per level: "API key levels"
+  table on the docs page.
 - 100 % coverage, static only. No shapes, no platforms/stop points, no headsigns, no booking rules. Stop ids are
   national ids shared with ResRobot and the Realtime APIs.
 - Archive without key, since 2012: `https://data.samtrafiken.se/trafiklab/gtfs-sverige-2/YYYY/MM/`. Latest file only via
@@ -86,8 +102,9 @@ Rule of thumb from the Trafiklab team: if you need more than ten API requests to
 ### GTFS Regional (CC0)
 
 - Docs: https://www.trafiklab.se/api/gtfs-datasets/gtfs-regional/
-- Static: `https://opendata.samtrafiken.se/gtfs/{operator}/{operator}.zip?key=`; nightly 03:00–07:00; bronze 50
-  downloads per rolling 30 days. HEAD and conditional requests count.
+- Static: `https://opendata.samtrafiken.se/gtfs/{operator}/{operator}.zip?key=`; nightly 03:00–07:00. HEAD and
+  conditional requests count against the quota.
+- Static and realtime keys have separate quota; both "API key levels" tables are on the docs page.
 - Realtime: `https://opendata.samtrafiken.se/gtfs-rt/{operator}/{TripUpdates|VehiclePositions|ServiceAlerts}.pb?key=`.
   TripUpdates/ServiceAlerts every 15 s, VehiclePositions ~2 s. One realtime key covers all operators.
 - Operator abbreviations and availability of realtime/positions/occupancy per operator: availability table on the docs
@@ -111,7 +128,8 @@ Rule of thumb from the Trafiklab team: if you need more than ten API requests to
 - Merged, deduplicated version of all GTFS Regional feeds; over 99 % coverage (a couple of small ferry and express bus operators missing).
   All rail traffic from Trafikverket since spring 2026.
 - `areas.txt` + `stop_areas.txt` map local stops to national ids (= ResRobot / Realtime API ids).
-- Separate key from GTFS Regional; URLs are not interchangeable.
+- Separate key from GTFS Regional; URLs are not interchangeable. Static and realtime quota per level: "API key
+  levels" tables on the docs page.
 - ONLY 1 DOWNLOAD OF STATIC DATA PER DAY is needed. There is no need for retries, a bronze profile covers the need for 1
   region with enough requests to spare! When developing, a static file should be cached locally so it can be reused. Key
   upgrades due to frequent application restarts during development will be denied!
@@ -159,6 +177,12 @@ Rule of thumb from the Trafiklab team: if you need more than ten API requests to
 
 - Account and keys at https://developer.trafiklab.se. One key per API, created inside a project. Everything is free;
   higher levels via "Upgrade quota" on the key with project description, expected requests and user count.
+- Limits differ per API and per level (Bronze, Silver, Gold; the Realtime APIs also have Bronze +). The authoritative
+  numbers are in the "API key levels" table on each API's documentation page. To answer "which level do I need":
+  compute the user's request volume from their polling plan, compare it with that table, and name the lowest level
+  that fits. Suggest request reduction (see "Polling and caching") before suggesting an upgrade.
+- Upgrade procedure and the requests which are never approved:
+  https://www.trafiklab.se/docs/getting-started/using-trafiklab/
 - Each key works only with the URL of the API it was created for. "Key does not exist" / "Key does not have access to
   file" nearly always means wrong key for the URL, or a stray character in the URL (`;`, `.`, whitespace, placeholders
   left in). Tell users to retype the URL by hand and URL-encode non-ASCII characters.
@@ -213,7 +237,10 @@ Rule of thumb from the Trafiklab team: if you need more than ten API requests to
   journey planner feedback to SL customer service.
 - General programming questions belong on Stack Overflow. AI-generated issues are only useful when the author can verify
   them.
-- Support forum: https://support.trafiklab.se (Swedish or English).
+- Support forum: https://support.trafiklab.se (Swedish or English). Refer users there only for what the site cannot
+  answer: suspected data errors, bugs in a Trafiklab API or feed, and outages not shown on https://status.trafiklab.se.
+  The post needs the exact URL without the key, the response received and the expected result. Questions on quota
+  levels, product choice or usage are answered from the documentation, not forwarded to the forum.
 
 ## Documentation
 

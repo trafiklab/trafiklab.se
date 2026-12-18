@@ -60,8 +60,8 @@ Replace `{apikey}` with your own API key. If you don´t have a key yet, read [he
 
 | Level  | Maximum calls per minute | Maximum calls per month |
 |:-------|:------------------------:|:-----------------------:|
-| Bronze |            10            |           50            |
-| Silver |            10            |           250           |
+| Bronze |            10            |           65            |
+| Silver |            10            |           500           |
 
 </div>
 
@@ -114,11 +114,12 @@ If you don´t have a key yet, read [here](/docs/using-trafiklab/getting-api-keys
 
 #### API key levels
 
-| Level  | Maximum calls per minute | Maximum calls per month |
-|:-------|:------------------------:|:-----------------------:|
-| Bronze |            50            |         30 000          |
-| Silver |           250            |        2 000 000        |
-| Gold   |           500            |       22 500 000        |
+| Level    | Maximum calls per minute | Maximum calls per month |
+|:---------|:------------------------:|:-----------------------:|
+| Bronze   |            50            |         30 000          |
+| Silver   |           250            |        2 000 000        |
+| Gold     |           500            |       22 500 000        |
+| Platinum |           500            |       45 000 000        |
 
 </div>
 

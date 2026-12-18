@@ -63,9 +63,9 @@ If you don´t have a key yet, read [here](/docs/using-trafiklab/getting-api-keys
 
 | Level  | Maximum calls per minute | Maximum calls per month |
 |:-------|:------------------------:|:-----------------------:|
-| Bronze |            10            |           50            |
-| Silver |            10            |           250           |
-| Gold   |            20            |          2500           |
+| Bronze |            10            |           65            |
+| Silver |            10            |           750           |
+| Gold   |            20            |          5 000          |
 
 </div>
 

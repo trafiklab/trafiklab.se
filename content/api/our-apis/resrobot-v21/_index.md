@@ -49,11 +49,13 @@ while being easier to use.
 There is only one API key required to access all features in ResRobot, the different key levels are specified in the table below. If you don´t have a key yet, 
 read [here](/docs/using-trafiklab/getting-api-keys) on how to get one.
 
-| Level    | Maximum calls per minute | Maximum calls per month |
-|:---------|:------------------------:|:-----------------------:|
-| Bronze   |            45            |         30 000          |
-| Silver   |            60            |         200 000         |
-| Gold     |           200            |        1 000 000        |
+| Level        | Maximum calls per minute | Maximum calls per month |
+|:-------------|:------------------------:|:-----------------------:|
+| Bronze       |            45            |         25 000          |
+| Bronze +     |            60            |         50 000          |
+| Silver       |            60            |         200 000         |
+| Gold         |           200            |        1 000 000        |
+| By agreement |           500            |       10 000 000        |
 
 {{% warning %}} Upgrade requests for Resrobot API keys using the departure boards will not be approved when our
 [Trafiklab realtime APIs](/api/our-apis/trafiklab-realtime-apis/_index.md) are a better fit. Please check if the 
